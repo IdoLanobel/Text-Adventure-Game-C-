@@ -1,0 +1,59 @@
+Screen_Format
+
+Screen files (.screen) define game rooms.
+Each character represents a single tile on the game board.
+
+File names:
+Screens are loaded according to the following naming convention:
+adv-world_01.screen
+adv-world_02.screen
+adv-world_03.screen
+
+Files must be located in the program working directory.
+
+Tile symbols:
+#   - Wall
+W   - Solid wall / boundary
+*   - Pushable block
+$   - Player 1 start position
+&   - Player 2 start position
+/   - Switch (OFF)
+\   - Switch (ON)
+2   - Switch-controlled sliding door
+7   - Exit door (end of stage)
+!   - Torch
+@   - Bomb
+K   - Key
+?   - Riddle trigger
++   - Score tile
+^   - Spring
+{ } - Portal / linked doors
+D   - Dark room marker (configuration only, not rendered during gameplay)
+
+Notes:
+- Dark rooms limit visibility unless a player is holding a torch.
+- Spring strength is determined by consecutive spring tiles.
+- Riddles are triggered by stepping on '?' tiles.
+- Riddles are asked in a fixed order and repeated until answered correctly.
+
+Keys and doors:
+Some doors may require keys in order to open.
+Key requirements are configured in the screen file by placing a digit
+immediately after the door symbol.
+Example: 71 indicates an exit door that requires one key.
+
+Switch-controlled doors:
+Doors marked with '2' are controlled by switches.
+The number of switches required to open the door is specified by placing
+a digit immediately after the door symbol.
+Example: 21 indicates a door controlled by one switch.
+The door opens automatically once the required number of switches are activated.
+
+Error handling:
+If a required .screen file is missing, the game displays an error message
+and safely returns without starting the level (no crash, no exit).
+
+Screen loading:
+Screen files are loaded dynamically using an index-based naming convention
+(adv-world_XX.screen). As long as the convention is preserved, screen files
+can be renamed or extended without modifying game code.

@@ -1,0 +1,6 @@
+RIDDLE TIME=52 PLAYER=2 Q="What has to be broken before you can use it?" A="CORRECT" RESULT=CORRECT
+RIDDLE TIME=75 PLAYER=2 Q="Why don't programmers like nature?" A="CORRECT" RESULT=CORRECT
+RIDDLE TIME=92 PLAYER=2 Q="What is 25 in binary?" A="CORRECT" RESULT=CORRECT
+SCREEN TIME=358 TO=adv-world_02.screen
+SCREEN TIME=574 TO=adv-world_03.screen
+END TIME=873 SCORE=3200

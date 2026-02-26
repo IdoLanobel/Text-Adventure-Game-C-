@@ -1,0 +1,23 @@
+[RIDDLE]
+QUESTION=What has to be broken before you can use it?
+A1=A promise
+A2=An egg
+A3=A code
+CORRECT=2
+[/RIDDLE]
+
+[RIDDLE]
+QUESTION=Why don't programmers like nature?
+A1=Sunlight
+A2=Trees
+A3=Bugs
+CORRECT=3
+[/RIDDLE]
+
+[RIDDLE]
+QUESTION=What is 25 in binary?
+A1=11001
+A2=10111
+A3=11101
+CORRECT=1
+[/RIDDLE]

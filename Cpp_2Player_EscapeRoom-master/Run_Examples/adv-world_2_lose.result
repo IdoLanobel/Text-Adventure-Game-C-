@@ -1,0 +1,8 @@
+RIDDLE TIME=45 PLAYER=2 Q="What has to be broken before you can use it?" A="WRONG" RESULT=WRONG
+LIFE TIME=45 PLAYER=2 REMAINING=2
+RIDDLE TIME=53 PLAYER=2 Q="What has to be broken before you can use it?" A="CORRECT" RESULT=CORRECT
+RIDDLE TIME=69 PLAYER=2 Q="Why don't programmers like nature?" A="WRONG" RESULT=WRONG
+LIFE TIME=69 PLAYER=2 REMAINING=1
+RIDDLE TIME=78 PLAYER=2 Q="Why don't programmers like nature?" A="WRONG" RESULT=WRONG
+LIFE TIME=78 PLAYER=2 REMAINING=0
+END TIME=78 SCORE=0

@@ -1,0 +1,100 @@
+adv-world – Files Format
+Exercise 3
+
+This document describes the format of the files used for saving and loading
+a recorded game run.
+
+1. adv-world.steps:
+
+This file stores the user input recorded during the game.
+
+Format:
+<time> <key>
+
+- time: game time counter (increased by 1 each game loop iteration)
+- key : the key pressed by the user at that time
+
+Only key presses are saved. If no key was pressed at a certain time,
+no entry is written for that time.
+
+Lines starting with '#' are comments.
+
+Example:
+# adv-world.steps
+12 w
+18 a
+25 d
+
+2. adv-world.result:
+
+This file stores the expected game results for verification when loading a game.
+The following events are supported:
+
+SCREEN:
+
+Indicates a transition to another screen.
+
+Format:
+SCREEN TIME=<time> TO=<screen_file>
+
+LIFE:
+
+Indicates that a player lost a life.
+
+Format:
+LIFE TIME=<time> PLAYER=<player> REMAINING=<lives>
+
+RIDDLE:
+
+Indicates a riddle encounter and its result.
+
+Note:
+A="<answer>" represents the answer chosen by the player and is provided
+for informational and debugging purposes only.
+
+The actual game logic and verification in load-silent mode are based solely
+on the RESULT field (CORRECT / WRONG).
+
+Format:
+RIDDLE TIME=<time> PLAYER=<player> Q="<question>" A="<answer>" RESULT=CORRECT|WRONG
+
+END:
+
+Indicates the end of the game.
+
+Format:
+END TIME=<time> SCORE=<score>
+
+*****Verification behavior in LOAD_SILENT mode: *****
+
+SCREEN events are verified by their order and target screen file.
+The TIME field of SCREEN events is informational only, as small timing
+differences may occur between runs due to internal game loop behavior.
+Therefore, removing a SCREEN event or changing its target screen file
+must cause test failure, while modifying only the TIME value may not.
+
+LIFE and END events are verified strictly, including their TIME values,
+and any change or removal of these events must cause test failure.
+
+RIDDLE events are replay-driven; only the RESULT field is verified.
+Removing RIDDLE events does not necessarily cause test failure.
+
+3. Running the game:
+
+Normal mode:
+adv-world.exe
+
+Save mode:
+adv-world.exe -save
+
+Load mode:	
+adv-world.exe -load
+
+Load silent mode:
+adv-world.exe -load -silent
+
+Note:
+- In LOAD mode, the game visually replays the recorded run.
+- In LOAD_SILENT mode, the game runs without rendering or user interaction.
+- Removing or modifying SCREEN, LIFE, or END events must cause test failure.
+- Removing RIDDLE events does not cause failure, as riddle behavior is replay-driven.
