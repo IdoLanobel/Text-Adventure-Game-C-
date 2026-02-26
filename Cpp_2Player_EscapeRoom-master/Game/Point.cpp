@@ -1,6 +1,5 @@
 #include "Point.h"
 
-// taken from tirgul kita
 
 void Point::move() {
 	x = (x + diff_x + MAX_X) % MAX_X;
